@@ -1,0 +1,23 @@
+{
+  "name": "pocketfire",
+  "version": "0.0.0",
+  "description": "An Inventory Management Application for computer parts and peripherals",
+  "homepage": "https://github.com/shamblonaut/pocketfire#readme",
+  "bugs": {
+    "url": "https://github.com/shamblonaut/pocketfire/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shamblonaut/pocketfire.git"
+  },
+  "license": "MIT",
+  "author": "Shaheem Niyaz",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node --env-file-if-exists=.env app.js",
+    "dev": "nodemon --env-file-if-exists=.env app.js"
+  },
+  "packageManager": "pnpm@10.33.0"
+}
