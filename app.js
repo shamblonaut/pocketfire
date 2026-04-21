@@ -2,6 +2,9 @@ import path from "path";
 import express from "express";
 
 import indexRouter from "./routes/indexRoutes.js";
+import categoryRouter from "./routes/categoryRoutes.js";
+import manufacturerRouter from "./routes/manufacturerRoutes.js";
+import productRouter from "./routes/productRoutes.js";
 
 const PORT = process.env.PORT || 3000;
 
@@ -14,6 +17,9 @@ app.use(express.urlencoded({ entended: true }));
 app.use(express.static(path.join(import.meta.dirname, "public")));
 
 app.use("/", indexRouter);
+app.use("/categories", categoryRouter);
+app.use("/manufacturers", manufacturerRouter);
+app.use("/products", productRouter);
 
 app.listen(PORT, (error) => {
   if (error) throw error;
