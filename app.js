@@ -21,6 +21,11 @@ app.use("/categories", categoryRouter);
 app.use("/manufacturers", manufacturerRouter);
 app.use("/products", productRouter);
 
+app.use((error, req, res, next) => {
+  console.error(error);
+  res.status(error.statusCode || 500).send(error.message);
+});
+
 app.listen(PORT, (error) => {
   if (error) throw error;
 

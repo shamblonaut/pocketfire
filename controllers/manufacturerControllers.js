@@ -7,6 +7,7 @@ import {
   updateRow,
   deleteRow,
 } from "../db/queries.js";
+import NotFoundError from "../errors/NotFoundError.js";
 
 const validateManufacturer = [
   body("name")
@@ -26,7 +27,12 @@ export const getAllManufacturers = async (req, res) => {
 export const getManufacturer = async (req, res) => {
   const { id } = req.params;
 
-  res.status(200).json(await selectRow("manufacturers", id));
+  const manufacturer = await selectRow("manufacturers", id);
+  if (!manufacturer) {
+    throw new NotFoundError("Manufacturer not found");
+  }
+
+  res.status(200).json(manufacturer);
 };
 
 export const postManufacturer = [
@@ -38,7 +44,7 @@ export const postManufacturer = [
     }
 
     const { name, description, image_url } = matchedData(req);
-    const id = await insertRow("manufacturers", {
+    const { id } = await insertRow("manufacturers", {
       name,
       description,
       image_url,
@@ -58,7 +64,15 @@ export const putManufacturer = [
 
     const { id } = req.params;
     const { name, description, image_url } = matchedData(req);
-    await updateRow("manufacturers", id, { name, description, image_url });
+
+    const updated = await updateRow("manufacturers", id, {
+      name,
+      description,
+      image_url,
+    });
+    if (!updated) {
+      throw new NotFoundError("Manufacturer not found");
+    }
 
     res.redirect(`/manufacturers/${id}`);
   },
@@ -66,7 +80,11 @@ export const putManufacturer = [
 
 export async function deleteManufacturer(req, res) {
   const { id } = req.params;
-  await deleteRow("manufacturers", id);
+
+  const deleted = await deleteRow("manufacturers", id);
+  if (!deleted) {
+    throw new NotFoundError("Manufacturer not found");
+  }
 
   res.redirect("/manufacturers");
 }

@@ -9,7 +9,7 @@ export async function selectRow(table, id) {
   const { rows } = await pool.query(`SELECT * FROM ${table} WHERE id = $1`, [
     id,
   ]);
-  return rows[0] || null;
+  return rows[0];
 }
 
 export async function insertRow(table, properties) {
@@ -21,26 +21,34 @@ export async function insertRow(table, properties) {
       keys.join(", ") +
       ") VALUES (" +
       keys.map((_, i) => `$${i + 1}`) +
-      ") RETURNING id",
+      ") RETURNING *",
     Object.values(properties),
   );
 
-  return rows[0].id;
+  return rows[0];
 }
 
 export async function updateRow(table, id, properties) {
   const keys = Object.keys(properties);
-  await pool.query(
+  const { rows } = await pool.query(
     "UPDATE " +
       table +
       " SET " +
       keys.map((key, index) => `${key} = $${index + 1}`).join(", ") +
       " WHERE id = $" +
-      (keys.length + 1),
+      (keys.length + 1) +
+      " RETURNING *",
     [...Object.values(properties), id],
   );
+
+  return rows[0];
 }
 
 export async function deleteRow(table, id) {
-  await pool.query(`DELETE FROM ${table} WHERE id = $1`, [id]);
+  const { rows } = await pool.query(
+    `DELETE FROM ${table} WHERE id = $1 RETURNING *`,
+    [id],
+  );
+
+  return rows[0];
 }

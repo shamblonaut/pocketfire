@@ -7,6 +7,7 @@ import {
   updateRow,
   deleteRow,
 } from "../db/queries.js";
+import NotFoundError from "../errors/NotFoundError.js";
 
 const validateCategory = [
   body("name")
@@ -26,7 +27,12 @@ export const getAllCategories = async (req, res) => {
 export const getCategory = async (req, res) => {
   const { id } = req.params;
 
-  res.status(200).json(await selectRow("categories", id));
+  const category = await selectRow("categories", id);
+  if (!category) {
+    throw new NotFoundError("Category not found");
+  }
+
+  res.status(200).json(category);
 };
 
 export const postCategory = [
@@ -38,7 +44,11 @@ export const postCategory = [
     }
 
     const { name, description, image_url } = matchedData(req);
-    const id = await insertRow("categories", { name, description, image_url });
+    const { id } = await insertRow("categories", {
+      name,
+      description,
+      image_url,
+    });
 
     res.redirect(`/categories/${id}`);
   },
@@ -54,7 +64,15 @@ export const putCategory = [
 
     const { id } = req.params;
     const { name, description, image_url } = matchedData(req);
-    await updateRow("categories", id, { name, description, image_url });
+
+    const updated = await updateRow("categories", id, {
+      name,
+      description,
+      image_url,
+    });
+    if (!updated) {
+      throw new NotFoundError("Category not found");
+    }
 
     res.redirect(`/categories/${id}`);
   },
@@ -62,7 +80,11 @@ export const putCategory = [
 
 export async function deleteCategory(req, res) {
   const { id } = req.params;
-  await deleteRow("categories", id);
+
+  const deleted = await deleteRow("categories", id);
+  if (!deleted) {
+    throw new NotFoundError("Category not found");
+  }
 
   res.redirect("/categories");
 }

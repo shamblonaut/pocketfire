@@ -7,6 +7,7 @@ import {
   updateRow,
   deleteRow,
 } from "../db/queries.js";
+import NotFoundError from "../errors/NotFoundError.js";
 
 const validateProduct = [
   body("name")
@@ -39,7 +40,12 @@ export const getAllProducts = async (req, res) => {
 export const getProduct = async (req, res) => {
   const { id } = req.params;
 
-  res.status(200).json(await selectRow("products", id));
+  const product = await selectRow("products", id);
+  if (!product) {
+    throw new NotFoundError("Product not found");
+  }
+
+  res.status(200).json(product);
 };
 
 export const postProduct = [
@@ -91,7 +97,8 @@ export const putProduct = [
       category_id,
       manufacturer_id,
     } = matchedData(req);
-    await updateRow("products", id, {
+
+    const updated = await updateRow("products", id, {
       name,
       description,
       image_url,
@@ -100,6 +107,9 @@ export const putProduct = [
       category_id,
       manufacturer_id,
     });
+    if (!updated) {
+      throw new NotFoundError("Product not found");
+    }
 
     res.redirect(`/products/${id}`);
   },
@@ -107,7 +117,11 @@ export const putProduct = [
 
 export async function deleteProduct(req, res) {
   const { id } = req.params;
-  await deleteRow("products", id);
+
+  const deleted = await deleteRow("products", id);
+  if (!deleted) {
+    throw new NotFoundError("Product not found");
+  }
 
   res.redirect("/products");
 }
