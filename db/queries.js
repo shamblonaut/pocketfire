@@ -29,12 +29,12 @@ export async function insertRow(table, properties) {
 export async function updateRow(table, id, properties) {
   const keys = Object.keys(properties);
   await pool.query(
-    "INSERT " +
+    "UPDATE " +
       table +
-      "SET " +
+      " SET " +
       keys.map((key, index) => `${key} = $${index + 1}`).join(", ") +
       " WHERE id = $" +
-      keys.length,
+      (keys.length + 1),
     [...Object.values(properties), id],
   );
 }
