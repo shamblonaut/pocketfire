@@ -14,16 +14,18 @@ export async function selectRow(table, id) {
 
 export async function insertRow(table, properties) {
   const keys = Object.keys(properties);
-  await pool.query(
+  const { rows } = await pool.query(
     "INSERT INTO " +
       table +
       "(" +
       keys.join(", ") +
       ") VALUES (" +
       keys.map((_, i) => `$${i + 1}`) +
-      ")",
+      ") RETURNING id",
     Object.values(properties),
   );
+
+  return rows[0].id;
 }
 
 export async function updateRow(table, id, properties) {
