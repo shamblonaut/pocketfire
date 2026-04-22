@@ -1,3 +1,5 @@
+import { body, matchedData, validationResult } from "express-validator";
+
 import {
   selectAll,
   selectRow,
@@ -6,33 +8,61 @@ import {
   deleteRow,
 } from "../db/queries.js";
 
-export async function getAllCategories(req, res) {
-  res.status(200).json(await selectAll("categories"));
-}
+const validateCategory = [
+  body("name")
+    .trim()
+    .notEmpty()
+    .withMessage("Category name must not be empty")
+    .isLength({ max: 255 })
+    .withMessage("Category name must not exceed 255 characters"),
+  body("description").trim().optional(),
+  body("image_url").trim().isURL().withMessage("Image URL must be a valid URL"),
+];
 
-export async function getCategory(req, res) {
+export const getAllCategories = async (req, res) => {
+  res.status(200).json(await selectAll("categories"));
+};
+
+export const getCategory = async (req, res) => {
   const { id } = req.params;
 
   res.status(200).json(await selectRow("categories", id));
-}
+};
 
-export async function postCategory(req, res) {
-  const { name, description, image_url } = req.body;
-  res
-    .status(200)
-    .json(await insertRow("categories", { name, description, image_url }));
-}
+export const postCategory = [
+  validateCategory,
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
 
-export async function putCategory(req, res) {
-  const { id } = req.params;
-  const { name, description, image_url } = req.body;
+    const { name, description, image_url } = matchedData(req);
+    const id = await insertRow("categories", { name, description, image_url });
 
-  res
-    .status(200)
-    .json(await updateRow("categories", id, { name, description, image_url }));
-}
+    res.redirect(`/categories/${id}`);
+  },
+];
+
+export const putCategory = [
+  validateCategory,
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+
+    const { id } = req.params;
+    const { name, description, image_url } = matchedData(req);
+    await updateRow("categories", id, { name, description, image_url });
+
+    res.redirect(`/categories/${id}`);
+  },
+];
 
 export async function deleteCategory(req, res) {
   const { id } = req.params;
-  res.status(200).json(await deleteRow("categories", id));
+  await deleteRow("categories", id);
+
+  res.redirect("/categories");
 }
