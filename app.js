@@ -1,5 +1,6 @@
 import path from "path";
 import express from "express";
+import expressLayouts from "express-ejs-layouts";
 
 import indexRouter from "./routes/indexRoutes.js";
 import categoryRouter from "./routes/categoryRoutes.js";
@@ -12,6 +13,9 @@ const app = express();
 
 app.set("views", path.join(import.meta.dirname, "views"));
 app.set("view engine", "ejs");
+app.use(expressLayouts);
+app.set("layout extractScripts", true);
+app.set("layout extractStyles", true);
 
 app.use(express.urlencoded({ entended: true }));
 app.use(express.static(path.join(import.meta.dirname, "public")));

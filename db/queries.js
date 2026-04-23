@@ -5,6 +5,13 @@ export async function selectAll(table) {
   return rows;
 }
 
+export async function selectSlice(table, limit, start = 0) {
+  const { rows } = await pool.query(
+    `SELECT * FROM ${table} ORDER BY id LIMIT ${limit} OFFSET ${start}`,
+  );
+  return rows;
+}
+
 export async function selectRow(table, id) {
   const { rows } = await pool.query(`SELECT * FROM ${table} WHERE id = $1`, [
     id,

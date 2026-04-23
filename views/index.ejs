@@ -1,12 +1,52 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PocketFire | PC Parts &amp; Peripherals</title>
-    <link rel="icon" href="/logo.svg">
-  </head>
-  <body>
-    <h1>Hello, World!</h1>
-  </body>
-</html>
+<%- contentFor("title") %>PocketFire | Home<%- contentFor("body") %>
+
+<div class="logo">
+  <img src="/logo.svg" alt="PocketFire logomark" />
+  <h1>PocketFire</h1>
+</div>
+<div class="searchbar">
+  <form action="/search" id="search-form">
+    <input type="text" name="q" placeholder="Search products" id="search" />
+    <button type="submit">
+      <img src="/icons/search.svg" alt="Search icon" />
+    </button>
+  </form>
+</div>
+<div class="display">
+  <!-- Categories Display -->
+  <% if (locals.categories && categories.length > 0) { %>
+  <section class="categories">
+    <h2 class="heading">Categories</h2>
+    <ul>
+      <% categories.slice(0, 5).forEach((category) => { %>
+      <li>
+        <a href="/categories/<%= category.id %>">
+          <img src="<%= category.image_url %>" alt="<%= category.name %>" />
+          <p><%= category.name %></p>
+        </a>
+      </li>
+      <% }); %>
+    </ul>
+  </section>
+  <% } %>
+
+  <!-- Manufacturers Display -->
+  <% if (locals.manufacturers) { %>
+  <section class="manufacturers">
+    <h2 class="heading">Manufacturers</h2>
+    <ul>
+      <% manufacturers.slice(0, 5).forEach((manufacturer) => { %>
+      <li>
+        <a href="/manufacturers/<%= manufacturer.id %>">
+          <img
+            src="<%= manufacturer.image_url %>"
+            alt="<%= manufacturer.name %>"
+          />
+          <p><%= manufacturer.name %></p>
+        </a>
+      </li>
+      <% }); %>
+    </ul>
+  </section>
+  <% } %>
+</div>
