@@ -1,0 +1,52 @@
+<%- contentFor("title") %>Products<%- contentFor("body") %>
+
+<form>
+  <header class="header">
+    <a href="/" class="logo">
+      <img src="/logo.svg" alt="PocketFire logomark" />
+      <h1>PocketFire</h1>
+    </a>
+    <%- include("partials/searchbar.ejs", { query }) %>
+  </header>
+  <main>
+    <%- include("partials/filters.ejs", { query, categories, manufacturers,
+    selectedCategories, selectedManufacturers }) %>
+
+    <div class="info">
+      <p>Showing results for "<%= query %>"</p>
+      <p>Showing _ results out of _</p>
+    </div>
+
+    <div class="layout">
+      <button>
+        <img src="/icons/layout-grid.svg" alt="Grid Layout Icon" />
+      </button>
+      <button>
+        <img src="/icons/layout-list.svg" alt="List Layout Icon" />
+      </button>
+    </div>
+
+    <% if (Object.keys(products).length > 0) { %>
+    <div class="results">
+      <% Object.keys(products).forEach((category_id) => { %>
+      <div class="category">
+        <h2><%= categories[category_id].name %></h2>
+        <ul>
+          <% products[category_id].forEach((product) => { %><!---->
+          <li>
+            <img src="<%= product.image_url %>" alt="<%= product.name %>" />
+            <p><%= product.name %></p>
+            <p></p>
+            <p>$<%= product.price %></p>
+            <p><%= product.inventory %></p>
+          </li>
+          <% }); %>
+        </ul>
+      </div>
+      <% }); %>
+    </div>
+    <% } else { %>
+    <div class="empty">No results found</div>
+    <% } %>
+  </main>
+</form>

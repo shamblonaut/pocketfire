@@ -1,0 +1,93 @@
+<div class="filters">
+  <h3 class="heading">Filters</h3>
+  <% if (Object.keys(locals.categories)?.length > 0) { %>
+  <div class="filter">
+    <h2>Categories</h2>
+    <ul>
+      <% Object.keys(categories).forEach((id) => { %>
+      <li>
+        <input
+          id="category-<%= id %>"
+          type="checkbox"
+          name="category"
+          value="<%= id %>"
+        />
+        <label for="category-<%= id %>"><%= categories[id].name %></label>
+      </li>
+      <% }); %>
+    </ul>
+  </div>
+  <% } %>
+  <!---->
+  <% if (Object.keys(locals.manufacturers)?.length > 0) { %>
+  <div class="filter">
+    <h2>Manufacturers</h2>
+    <ul>
+      <% Object.keys(manufacturers).forEach((id) => { %>
+      <li>
+        <input
+          id="manufacturer-<%= id %>"
+          type="checkbox"
+          name="manufacturer"
+          value="<%= id %>"
+        />
+        <label for="manufacturer-<%= id %>">
+          <%= manufacturers[id].name %>
+        </label>
+      </li>
+      <% }); %>
+    </ul>
+  </div>
+  <% } %>
+  <div class="filter">
+    <h2>Price</h2>
+    <div>
+      <label for="min_price">Min:</label>
+      <input
+        type="range"
+        name="min_price"
+        id="min_price"
+        min="0"
+        max="10000"
+        value="<%= priceRange?.min || 0 %>"
+      />
+    </div>
+    <div>
+      <label for="max_price">Max:</label>
+      <input
+        type="range"
+        name="max_price"
+        id="max_price"
+        min="0"
+        max="10000"
+        value="<%= priceRange?.max || 10000 %>"
+      />
+    </div>
+  </div>
+  <div class="filter">
+    <h2>Inventory</h2>
+    <div>
+      <label for="min_inventory">Min:</label>
+      <input
+        type="range"
+        name="min_inventory"
+        id="min_inventory"
+        min="0"
+        max="10000"
+        value="<%= inventoryRange?.min || 0 %>"
+      />
+    </div>
+    <div>
+      <label for="max_inventory">Max:</label>
+      <input
+        type="range"
+        name="max_inventory"
+        id="max_inventory"
+        min="0"
+        max="10000"
+        value="<%= inventoryRange?.max || 10000 %>"
+      />
+    </div>
+  </div>
+  <button type="submit">Apply Filters</button>
+</div>

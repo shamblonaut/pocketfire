@@ -4,14 +4,7 @@
   <img src="/logo.svg" alt="PocketFire logomark" />
   <h1>PocketFire</h1>
 </div>
-<div class="searchbar">
-  <form action="/search" id="search-form">
-    <input type="text" name="q" placeholder="Search products" id="search" />
-    <button type="submit">
-      <img src="/icons/search.svg" alt="Search icon" />
-    </button>
-  </form>
-</div>
+<%- include("partials/searchbar.ejs") %>
 <div class="display">
   <!-- Categories Display -->
   <% if (locals.categories && categories.length > 0) { %>

@@ -7,6 +7,7 @@ import {
   updateRow,
   deleteRow,
 } from "../db/queries.js";
+import pool from "../db/pool.js";
 import NotFoundError from "../errors/NotFoundError.js";
 
 const validateProduct = [
@@ -34,7 +35,73 @@ const validateProduct = [
 ];
 
 export const getAllProducts = async (req, res) => {
-  res.status(200).json(await selectAll("products"));
+  const {
+    q: query,
+    category,
+    manufacturer,
+    min_price: minPrice,
+    max_price: maxPrice,
+    min_inventory: minInventory,
+    max_inventory: maxInventory,
+  } = req.query;
+
+  const allCategories = await selectAll("categories");
+  const allManufacturers = await selectAll("manufacturers");
+
+  const selectedCategories = Array.isArray(category)
+    ? category
+    : category
+      ? [category]
+      : null;
+  const selectedManufacturers = Array.isArray(manufacturer)
+    ? manufacturer
+    : manufacturer
+      ? [manufacturer]
+      : null;
+
+  const { rows: filteredProducts } = await pool.query(
+    `
+      SELECT * FROM products
+      WHERE name ILIKE '%' || $1 || '%'
+      AND category_id = ANY($2)
+      AND manufacturer_id = ANY($3)
+      AND price >= $4 AND price <= $5
+      AND inventory >= $6 AND inventory <= $7
+    `,
+    [
+      query,
+      selectedCategories ?? allCategories.map(({ id }) => id),
+      selectedManufacturers ?? allManufacturers.map(({ id }) => id),
+      minPrice || 0,
+      maxPrice || 10000,
+      minInventory || 0,
+      maxInventory || 10000,
+    ],
+  );
+
+  const productsByCategories = {};
+  for (const product of filteredProducts) {
+    (productsByCategories[product.category_id] ??= []).push(product);
+  }
+
+  res.render("products", {
+    query,
+    categories: Object.fromEntries(allCategories.map((row) => [row.id, row])),
+    manufacturers: Object.fromEntries(
+      allManufacturers.map((row) => [row.id, row]),
+    ),
+    products: productsByCategories,
+    selectedCategories,
+    selectedManufacturers,
+    priceRange: {
+      min: minPrice,
+      max: maxPrice,
+    },
+    inventoryRange: {
+      min: minInventory,
+      max: maxInventory,
+    },
+  });
 };
 
 export const getProduct = async (req, res) => {
