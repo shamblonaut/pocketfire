@@ -34,11 +34,12 @@
         <ul>
           <% products[category_id].forEach((product) => { %><!---->
           <li>
-            <img src="<%= product.image_url %>" alt="<%= product.name %>" />
-            <p><%= product.name %></p>
-            <p></p>
-            <p>$<%= product.price %></p>
-            <p><%= product.inventory %></p>
+            <a href="/products/<%= product.id %>">
+              <img src="<%= product.image_url %>" alt="<%= product.name %>" />
+              <p><%= product.name %></p>
+              <p>$<%= product.price %></p>
+              <p><%= product.inventory %></p>
+            </a>
           </li>
           <% }); %>
         </ul>

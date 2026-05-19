@@ -112,7 +112,12 @@ export const getProduct = async (req, res) => {
     throw new NotFoundError("Product not found");
   }
 
-  res.status(200).json(product);
+  res.render("product", {
+    product: {
+      ...product,
+      manufacturer: await selectRow("manufacturers", product.manufacturer_id),
+    },
+  });
 };
 
 export const postProduct = [
