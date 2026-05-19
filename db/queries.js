@@ -12,6 +12,14 @@ export async function selectSlice(table, limit, start = 0) {
   return rows;
 }
 
+export async function searchRows(table, query = "") {
+  const { rows } = await pool.query(
+    `SELECT * FROM ${table} WHERE name ILIKE '%' || $1 || '%'`,
+    [query],
+  );
+  return rows;
+}
+
 export async function selectRow(table, id) {
   const { rows } = await pool.query(`SELECT * FROM ${table} WHERE id = $1`, [
     id,

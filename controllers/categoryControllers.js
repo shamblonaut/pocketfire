@@ -1,11 +1,11 @@
 import { body, matchedData, validationResult } from "express-validator";
 
 import {
-  selectAll,
   selectRow,
   insertRow,
   updateRow,
   deleteRow,
+  searchRows,
 } from "../db/queries.js";
 import NotFoundError from "../errors/NotFoundError.js";
 
@@ -21,7 +21,12 @@ const validateCategory = [
 ];
 
 export const getAllCategories = async (req, res) => {
-  res.status(200).json(await selectAll("categories"));
+  const { q: query } = req.query;
+
+  res.render("categories", {
+    query,
+    categories: await searchRows("categories", query),
+  });
 };
 
 export const getCategory = async (req, res) => {

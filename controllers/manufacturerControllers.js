@@ -1,11 +1,11 @@
 import { body, matchedData, validationResult } from "express-validator";
 
 import {
-  selectAll,
   selectRow,
   insertRow,
   updateRow,
   deleteRow,
+  searchRows,
 } from "../db/queries.js";
 import NotFoundError from "../errors/NotFoundError.js";
 
@@ -21,7 +21,12 @@ const validateManufacturer = [
 ];
 
 export const getAllManufacturers = async (req, res) => {
-  res.status(200).json(await selectAll("manufacturers"));
+  const { q: query } = req.query;
+
+  res.render("manufacturers", {
+    query,
+    manufacturers: await searchRows("manufacturers", query),
+  });
 };
 
 export const getManufacturer = async (req, res) => {

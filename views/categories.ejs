@@ -1,0 +1,22 @@
+<%- contentFor("title") %>Categories<%- contentFor("body") %>
+
+<header class="header">
+  <a href="/" class="logo">
+    <img src="/logo.svg" alt="PocketFire logomark" />
+    <h1>PocketFire</h1>
+  </a>
+</header>
+<main>
+  <h1>Categories</h1>
+  <form action="categories">
+    <%- include("partials/searchbar.ejs", { query }) %>
+  </form>
+  <ul>
+    <% categories.forEach((category) => { %>
+    <li>
+      <img src="<%= category.image_url %>" alt="<%= category.name %>" />
+      <p><%= category.name %></p>
+    </li>
+    <% }); %>
+  </ul>
+</main>
