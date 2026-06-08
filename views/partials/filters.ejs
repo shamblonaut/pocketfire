@@ -1,6 +1,6 @@
 <div class="filters">
   <h3 class="heading">Filters</h3>
-  <% if (Object.keys(locals.categories)?.length > 0) { %>
+  <% if (Object.keys(locals.categories || {}).length > 0) { %>
   <div class="filter">
     <h2>Categories</h2>
     <ul>
@@ -11,15 +11,16 @@
           type="checkbox"
           name="category"
           value="<%= id %>"
+          <% if (locals.selectedCategories?.includes(id)) { %>
+          checked
+          <% } %>
         />
         <label for="category-<%= id %>"><%= categories[id].name %></label>
       </li>
       <% }); %>
     </ul>
   </div>
-  <% } %>
-  <!---->
-  <% if (Object.keys(locals.manufacturers)?.length > 0) { %>
+  <% } %><% if (Object.keys(locals.manufacturers || {}).length > 0) { %>
   <div class="filter">
     <h2>Manufacturers</h2>
     <ul>
@@ -30,6 +31,9 @@
           type="checkbox"
           name="manufacturer"
           value="<%= id %>"
+          <% if (locals.selectedManufacturers?.includes(id)) { %>
+          checked
+          <% } %>
         />
         <label for="manufacturer-<%= id %>">
           <%= manufacturers[id].name %>
@@ -38,7 +42,7 @@
       <% }); %>
     </ul>
   </div>
-  <% } %>
+  <% } %><% if (locals.priceRange) { %>
   <div class="filter">
     <h2>Price</h2>
     <div>
@@ -64,6 +68,7 @@
       />
     </div>
   </div>
+  <% } %><% if (locals.inventoryRange) { %>
   <div class="filter">
     <h2>Inventory</h2>
     <div>
@@ -89,5 +94,6 @@
       />
     </div>
   </div>
+  <% } %>
   <button type="submit">Apply Filters</button>
 </div>

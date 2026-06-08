@@ -9,8 +9,10 @@
   <ul>
     <% categories.forEach((category) => { %>
     <li>
-      <img src="<%= category.image_url %>" alt="<%= category.name %>" />
-      <p><%= category.name %></p>
+      <a href="/categories/<%= category.id %>">
+        <img src="<%= category.image_url %>" alt="<%= category.name %>" />
+        <p><%= category.name %></p>
+      </a>
     </li>
     <% }); %>
   </ul>

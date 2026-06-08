@@ -6,8 +6,8 @@ import {
   insertRow,
   updateRow,
   deleteRow,
+  queryDB,
 } from "../db/queries.js";
-import pool from "../db/pool.js";
 import NotFoundError from "../errors/NotFoundError.js";
 
 const validateProduct = [
@@ -59,7 +59,7 @@ export const getAllProducts = async (req, res) => {
       ? [manufacturer]
       : null;
 
-  const { rows: filteredProducts } = await pool.query(
+  const filteredProducts = await queryDB(
     `
       SELECT * FROM products
       WHERE name ILIKE '%' || $1 || '%'

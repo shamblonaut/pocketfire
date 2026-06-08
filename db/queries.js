@@ -1,5 +1,10 @@
 import pool from "./pool.js";
 
+export async function queryDB(...params) {
+  const { rows } = await pool.query(...params);
+  return rows;
+}
+
 export async function selectAll(table) {
   const { rows } = await pool.query(`SELECT * FROM ${table}`);
   return rows;
