@@ -6,6 +6,8 @@ import {
   updateRow,
   deleteRow,
   searchRows,
+  queryDB,
+  selectAll,
 } from "../db/queries.js";
 import NotFoundError from "../errors/NotFoundError.js";
 
@@ -37,7 +39,62 @@ export const getManufacturer = async (req, res) => {
     throw new NotFoundError("Manufacturer not found");
   }
 
-  res.status(200).json(manufacturer);
+  const {
+    q: query,
+    category,
+    min_price: minPrice,
+    max_price: maxPrice,
+    min_inventory: minInventory,
+    max_inventory: maxInventory,
+  } = req.query;
+
+  const allCategories = await selectAll("categories");
+  const selectedCategories = Array.isArray(category)
+    ? category
+    : category
+      ? [category]
+      : null;
+
+  const filteredProducts = await queryDB(
+    `
+    SELECT * FROM products
+    WHERE products.name ILIKE '%' || COALESCE($1, '') || '%'
+    AND products.category_id = ANY($2)
+    AND products.manufacturer_id = $3
+    AND price >= $4 AND price <= $5
+    AND inventory >= $6 AND inventory <= $7
+    `,
+    [
+      query,
+      selectedCategories ?? allCategories.map(({ id }) => id),
+      id,
+      minPrice || 0,
+      maxPrice || 10000,
+      minInventory || 0,
+      maxInventory || 10000,
+    ],
+  );
+
+  const productsByCategories = {};
+  for (const product of filteredProducts) {
+    (productsByCategories[product.category_id] ??= []).push(product);
+  }
+
+  res.render("manufacturer", {
+    query,
+    manufacturer: await selectRow("manufacturers", id),
+    categories: Object.fromEntries(allCategories.map((row) => [row.id, row])),
+    products: productsByCategories,
+    selectedCategories,
+    priceRange: {
+      min: minPrice,
+      max: maxPrice,
+    },
+    inventoryRange: {
+      min: minInventory,
+      max: maxInventory,
+    },
+  });
 };
 
 export const postManufacturer = [

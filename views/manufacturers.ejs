@@ -9,8 +9,13 @@
   <ul>
     <% manufacturers.forEach((manufacturer) => { %>
     <li>
-      <img src="<%= manufacturer.image_url %>" alt="<%= manufacturer.name %>" />
-      <p><%= manufacturer.name %></p>
+      <a href="/manufacturers/<%= manufacturer.id %>">
+        <img
+          src="<%= manufacturer.image_url %>"
+          alt="<%= manufacturer.name %>"
+        />
+        <p><%= manufacturer.name %></p>
+      </a>
     </li>
     <% }); %>
   </ul>

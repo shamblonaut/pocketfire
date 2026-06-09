@@ -1,0 +1,27 @@
+<%- contentFor("title") %><%= manufacturer.name %><%- contentFor("body") %>
+<!---->
+<%- include("partials/header.ejs") %>
+<section>
+  <img src="<%= manufacturer.image_url %>" alt="Manufacturer Image" />
+  <h1><%= manufacturer.name %></h1>
+  <p><%= manufacturer.description %></p>
+</section>
+<main>
+  <form action="<%= manufacturer.id %>">
+    <%- include("partials/filters.ejs", { categories, selectedCategories,
+    priceRange, inventoryRange }) %>
+    <!---->
+    <%- include("partials/searchbar.ejs", { query }) %>
+    <!---->
+    <% Object.keys(products).forEach((category_id) => { %>
+    <div class="category">
+      <h2><%= categories[category_id].name %></h2>
+      <ul>
+        <% products[category_id].forEach((product) => { %>
+        <li><%- include("partials/productCard.ejs", { product }) %></li>
+        <% }); %>
+      </ul>
+    </div>
+    <% }); %>
+  </form>
+</main>
