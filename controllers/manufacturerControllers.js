@@ -97,6 +97,10 @@ export const getManufacturer = async (req, res) => {
   });
 };
 
+export const getAddManufacturer = async (req, res) => {
+  res.render("addManufacturer");
+};
+
 export const postManufacturer = [
   validateManufacturer,
   async (req, res) => {

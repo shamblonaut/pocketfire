@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import {
   getAllCategories,
+  getAddCategory,
   getCategory,
   postCategory,
   putCategory,
@@ -11,6 +12,7 @@ import {
 const categoryRouter = Router();
 
 categoryRouter.get("/", getAllCategories);
+categoryRouter.get("/add", getAddCategory);
 categoryRouter.get("/:id", getCategory);
 categoryRouter.post("/", postCategory);
 categoryRouter.put("/:id", putCategory);

@@ -3,6 +3,7 @@ import { Router } from "express";
 import {
   getAllProducts,
   getProduct,
+  getAddProduct,
   postProduct,
   putProduct,
   deleteProduct,
@@ -11,6 +12,7 @@ import {
 const productRouter = Router();
 
 productRouter.get("/", getAllProducts);
+productRouter.get("/add", getAddProduct);
 productRouter.get("/:id", getProduct);
 productRouter.post("/", postProduct);
 productRouter.put("/:id", putProduct);

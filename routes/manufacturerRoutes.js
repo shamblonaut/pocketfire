@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import {
   getAllManufacturers,
+  getAddManufacturer,
   getManufacturer,
   postManufacturer,
   putManufacturer,
@@ -11,6 +12,7 @@ import {
 const manufacturerRouter = Router();
 
 manufacturerRouter.get("/", getAllManufacturers);
+manufacturerRouter.get("/add", getAddManufacturer);
 manufacturerRouter.get("/:id", getManufacturer);
 manufacturerRouter.post("/", postManufacturer);
 manufacturerRouter.put("/:id", putManufacturer);

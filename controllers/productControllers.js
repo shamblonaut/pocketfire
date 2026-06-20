@@ -120,6 +120,13 @@ export const getProduct = async (req, res) => {
   });
 };
 
+export const getAddProduct = async (req, res) => {
+  res.render("addProduct", {
+    categories: await selectAll("categories"),
+    manufacturers: await selectAll("manufacturers"),
+  });
+};
+
 export const postProduct = [
   validateProduct,
   async (req, res) => {
@@ -137,7 +144,7 @@ export const postProduct = [
       category_id,
       manufacturer_id,
     } = matchedData(req);
-    const id = await insertRow("products", {
+    const { id } = await insertRow("products", {
       name,
       description,
       image_url,

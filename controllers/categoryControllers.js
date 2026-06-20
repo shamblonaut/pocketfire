@@ -102,6 +102,10 @@ export const getCategory = async (req, res) => {
   });
 };
 
+export const getAddCategory = async (req, res) => {
+  res.render("addCategory");
+};
+
 export const postCategory = [
   validateCategory,
   async (req, res) => {
