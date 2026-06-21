@@ -1,6 +1,5 @@
-<%- contentFor("title") %>Add Product<%- contentFor("body") %>
-
 <%- include("partials/header.ejs") %>
+
 <main>
   <form action="/products" method="POST">
     <h2>Add Product</h2>
@@ -55,3 +54,6 @@
     <button type="submit">Create Product</button>
   </form>
 </main>
+
+<%- contentFor("title") %>
+Add Product
