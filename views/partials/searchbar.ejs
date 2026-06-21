@@ -1,11 +1,13 @@
 <div class="searchbar">
-  <input
-    type="text"
-    name="q"
-    placeholder="Search products"
-    value="<%= locals.query || "" %>"
-    id="search"
-  />
+  <% if (locals.query) { %>
+  <input type="text"
+         name="q"
+         placeholder="Search products"
+         value="<%= locals.query %>"
+         id="search" />
+  <% } else { %>
+  <input type="text" name="q" placeholder="Search products" id="search" />
+  <% } %>
   <button type="submit">
     <img src="/icons/search.svg" alt="Search icon" />
   </button>

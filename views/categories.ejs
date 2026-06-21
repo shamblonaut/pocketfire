@@ -1,17 +1,21 @@
 <%- contentFor("title") %>Categories<%- contentFor("body") %>
-<!---->
+
 <%- include("partials/header.ejs") %>
 <main>
   <h1>Categories</h1>
+
   <form action="categories">
     <%- include("partials/searchbar.ejs", { query }) %>
   </form>
+
   <ul>
     <% categories.forEach((category) => { %>
     <li>
       <a href="/categories/<%= category.id %>">
         <img src="<%= category.image_url %>" alt="<%= category.name %>" />
-        <p><%= category.name %></p>
+        <p>
+          <%= category.name %>
+        </p>
       </a>
     </li>
     <% }); %>

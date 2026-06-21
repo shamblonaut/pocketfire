@@ -1,7 +1,7 @@
 {
   "overrides": [
     {
-      "files": ["*.ejs", "*.svg"],
+      "files": ["*.svg"],
       "options": {
         "parser": "html"
       }

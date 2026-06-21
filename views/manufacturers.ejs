@@ -1,20 +1,22 @@
 <%- contentFor("title") %>Manufacturers<%- contentFor("body") %>
-<!---->
+
 <%- include("partials/header.ejs") %>
+
 <main>
   <h1>Manufacturers</h1>
+
   <form action="manufacturers">
     <%- include("partials/searchbar.ejs", { query }) %>
   </form>
+
   <ul>
     <% manufacturers.forEach((manufacturer) => { %>
     <li>
       <a href="/manufacturers/<%= manufacturer.id %>">
-        <img
-          src="<%= manufacturer.image_url %>"
-          alt="<%= manufacturer.name %>"
-        />
-        <p><%= manufacturer.name %></p>
+        <img src="<%= manufacturer.image_url %>" alt="<%= manufacturer.name %>" />
+        <p>
+          <%= manufacturer.name %>
+        </p>
       </a>
     </li>
     <% }); %>

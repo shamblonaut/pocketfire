@@ -1,20 +1,29 @@
 <%- contentFor("title") %><%= product.name %><%- contentFor("body") %>
-<!---->
+
 <%- include("partials/header.ejs") %>
+
 <main>
   <div>
     <img src="<%= product.image_url %>" alt="Product image" />
-    <h1><%= product.name %></h2>
+    <h1>
+      <%= product.name %>
+    </h1>
     <p>
       <a href="/manufacturers/<%= product.manufacturer.id %>">
         <%= product.manufacturer.name %>
       </a>
     </p>
-    <p><strong><%= product.inventory %></strong> items in stock</p>
-    <p>$<%= product.price %></p>
+    <p>
+      <strong><%= product.inventory %></strong> items in stock
+    </p>
+    <p>
+      $<%= product.price %>
+    </p>
   </div>
   <div>
     <h2>Description</h2>
-    <code><pre><%= product.description %></pre></code>
+    <code>
+      <pre><%= product.description %></pre>
+    </code>
   </div>
 </main>

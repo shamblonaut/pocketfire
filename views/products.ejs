@@ -6,14 +6,24 @@
       <img src="/logo.svg" alt="PocketFire logomark" />
       <h1>PocketFire</h1>
     </a>
+
     <%- include("partials/searchbar.ejs", { query }) %>
   </header>
+
   <main>
-    <%- include("partials/filters.ejs", { categories, manufacturers,
-    selectedCategories, selectedManufacturers, priceRange, inventoryRange }) %>
+    <%- include("partials/filters.ejs", {
+    categories,
+    manufacturers,
+    selectedCategories,
+    selectedManufacturers,
+    priceRange,
+    inventoryRange
+    }) %>
 
     <div class="info">
-      <p>Showing results for "<%= query %>"</p>
+      <p>
+        Showing results for "<%= query %>"
+      </p>
       <p>Showing _ results out of _</p>
     </div>
 
@@ -30,10 +40,14 @@
     <div class="results">
       <% Object.keys(products).forEach((category_id) => { %>
       <div class="category">
-        <h2><%= categories[category_id].name %></h2>
+        <h2>
+          <%= categories[category_id].name %>
+        </h2>
         <ul>
           <% products[category_id].forEach((product) => { %>
-          <li><%- include("partials/productCard.ejs", { product }) %></li>
+          <li>
+            <%- include("partials/productCard.ejs", { product }) %>
+          </li>
           <% }); %>
         </ul>
       </div>

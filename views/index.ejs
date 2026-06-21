@@ -4,9 +4,12 @@
   <img src="/logo.svg" alt="PocketFire logomark" />
   <h1>PocketFire</h1>
 </div>
-<form action="products"><%- include("partials/searchbar.ejs") %></form>
+
+<form action="products">
+  <%- include("partials/searchbar.ejs") %>
+</form>
+
 <div class="display">
-  <!-- Categories Display -->
   <% if (locals.categories && categories.length > 0) { %>
   <section class="categories">
     <h2 class="heading"><a href="/categories">Categories</a></h2>
@@ -15,7 +18,9 @@
       <li>
         <a href="/categories/<%= category.id %>">
           <img src="<%= category.image_url %>" alt="<%= category.name %>" />
-          <p><%= category.name %></p>
+          <p>
+            <%= category.name %>
+          </p>
         </a>
       </li>
       <% }); %>
@@ -23,7 +28,6 @@
   </section>
   <% } %>
 
-  <!-- Manufacturers Display -->
   <% if (locals.manufacturers) { %>
   <section class="manufacturers">
     <h2 class="heading"><a href="/manufacturers">Manufacturers</a></h2>
@@ -31,11 +35,10 @@
       <% manufacturers.slice(0, 5).forEach((manufacturer) => { %>
       <li>
         <a href="/manufacturers/<%= manufacturer.id %>">
-          <img
-            src="<%= manufacturer.image_url %>"
-            alt="<%= manufacturer.name %>"
-          />
-          <p><%= manufacturer.name %></p>
+          <img src="<%= manufacturer.image_url %>" alt="<%= manufacturer.name %>" />
+          <p>
+            <%= manufacturer.name %>
+          </p>
         </a>
       </li>
       <% }); %>
