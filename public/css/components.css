@@ -1,0 +1,22 @@
+.searchbar {
+  display: flex;
+  gap: 4px;
+
+  input {
+    padding: 4px 8px;
+    width: 16rem;
+  }
+
+  button {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+
+    svg {
+      width: 16px;
+      height: auto;
+      stroke-width: 3;
+    }
+  }
+}

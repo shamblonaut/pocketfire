@@ -1,0 +1,58 @@
+.logo {
+  width: max-content;
+  margin: 2rem auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  img {
+    width: 12rem;
+    height: auto;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+}
+
+form:has(.searchbar) {
+  display: flex;
+  justify-content: center;
+}
+
+.display section {
+  padding: 2rem 4rem;
+  width: max-content;
+  margin: 0 auto;
+
+  ul {
+    display: flex;
+
+    li {
+      width: 12rem;
+      height: 12rem;
+      margin: 1rem;
+
+      a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+
+        div {
+          flex: 1;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 100%;
+
+          img {
+            max-width: 75%;
+          }
+        }
+      }
+    }
+  }
+}

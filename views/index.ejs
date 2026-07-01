@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="/css/views/index.css" />
+
 <div class="logo">
   <img src="/logo.svg" alt="PocketFire logomark" />
   <h1>PocketFire</h1>
@@ -15,7 +17,9 @@
       <% categories.slice(0, 5).forEach((category) => { %>
       <li>
         <a href="/categories/<%= category.id %>">
-          <img src="<%= category.image_url %>" alt="<%= category.name %>" />
+          <div>
+            <img src="<%= category.image_url %>" alt="<%= category.name %>" />
+          </div>
           <p>
             <%= category.name %>
           </p>
@@ -33,7 +37,9 @@
       <% manufacturers.slice(0, 5).forEach((manufacturer) => { %>
       <li>
         <a href="/manufacturers/<%= manufacturer.id %>">
-          <img src="<%= manufacturer.image_url %>" alt="<%= manufacturer.name %>" />
+          <div>
+            <img src="<%= manufacturer.image_url %>" alt="<%= manufacturer.name %>" />
+          </div>
           <p>
             <%= manufacturer.name %>
           </p>
