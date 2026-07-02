@@ -1,4 +1,7 @@
+<link rel="stylesheet" href="/css/views/form.css" />
+
 <%- include("partials/header.ejs") %>
+
 <main>
   <form action="/categories" method="POST">
     <h2>Add Category</h2>
@@ -10,7 +13,7 @@
 
     <div class="field">
       <label for="description">Description</label>
-      <textarea id="description" name="description"></textarea>
+      <textarea id="description" name="description" rows="3"></textarea>
     </div>
 
     <div class="field">
