@@ -1,17 +1,23 @@
-<a href="/products/<%= product.id %>">
-  <img src="<%= product.image_url %>" alt="<%= product.name %>" />
-  <p>
-    <%= product.name %>
-  </p>
-  <% if (!locals.hideManufacturer) { %>
-  <p>
-    <%= product.manufacturer_name %>
-  </p>
+<a href="/products/<%= product.id %>" class="product">
+  <div class="image-container">
+    <img src="<%= product.image_url %>" alt="<%= product.name %>" />
+  </div>
+  <div class="product-info">
+    <p>
+      <%= product.name %>
+    </p>
+    <% if (!locals.hideManufacturer) { %>
+    <p>
+      <%= product.manufacturer_name %>
+    </p>
+  </div>
   <% } %>
-  <p>
-    $<%= product.price %>
-  </p>
-  <p>
-    <%= product.inventory %>
-  </p>
+  <div class="metrics">
+    <p>
+      $<%= product.price %>
+    </p>
+    <p>
+      <%= product.inventory %>
+    </p>
+  </div>
 </a>

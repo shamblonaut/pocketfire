@@ -1,17 +1,14 @@
+<link rel="stylesheet" href="/css/views/catalog.css" />
+
 <%- include("partials/header.ejs") %>
 
-<section>
-  <img src="<%= manufacturer.image_url %>" alt="Manufacturer Image" />
-  <h1>
-    <%= manufacturer.name %>
-  </h1>
-  <p>
-    <%= manufacturer.description %>
-  </p>
-</section>
+<%- include("partials/resourceBanner.ejs", {
+resource: manufacturer,
+typeLabel: "Manufacturer"
+}) %>
 
 <main>
-  <form action="<%= manufacturer.id %>">
+  <form action="<%= manufacturer.id %>" class="resource-dashboard">
     <%- include("partials/filters.ejs", {
     categories,
     selectedCategories,
@@ -21,20 +18,22 @@
 
     <%- include("partials/searchbar.ejs", { query }) %>
 
-    <% Object.keys(products).forEach((category_id) => { %>
-    <div class="category">
-      <h2>
-        <%= categories[category_id].name %>
-      </h2>
-      <ul>
-        <% products[category_id].forEach((product) => { %>
-        <li>
-          <%- include("partials/productCard.ejs", { product }) %>
-        </li>
-        <% }); %>
-      </ul>
+    <div class="products">
+      <% Object.keys(products).forEach((category_id) => { %>
+      <div class="category">
+        <h2>
+          <%= categories[category_id].name %>
+        </h2>
+        <ul>
+          <% products[category_id].forEach((product) => { %>
+          <li>
+            <%- include("partials/productCard.ejs", { product }) %>
+          </li>
+          <% }); %>
+        </ul>
+      </div>
+      <% }); %>
     </div>
-    <% }); %>
   </form>
 </main>
 
