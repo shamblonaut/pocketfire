@@ -7,27 +7,30 @@
     <img src="<%= product.image_url %>" alt="Product image" />
   </div>
   <div class="product-info">
-    <div>
-      <h1>
+    <div class="header">
+      <h1 class="name">
         <%= product.name %>
       </h1>
-      <p>
-        <a href="/manufacturers/<%= product.manufacturer.id %>">
-          <%= product.manufacturer.name %>
-        </a>
-      </p>
-      <p class="price">
-        <strong>$<%= product.price %></strong>
-      </p>
+      <div class="inventory">
+        <p>
+          <strong><%= product.inventory %></strong>
+        </p>
+        <p>items in stock</p>
+      </div>
     </div>
     <p>
-      <strong class="inventory"><%= product.inventory %></strong>
-      items in stock
+      <a href="/manufacturers/<%= product.manufacturer.id %>"
+         class="manufacturer text-link">
+        <%= product.manufacturer.name %>
+      </a>
     </p>
-  </div>
-  <div class="description">
-    <h2>Description</h2>
-    <pre><%= product.description %></pre>
+    <p class="price">
+      <strong>$<%= product.price %></strong>
+    </p>
+    <div class="description">
+      <h2>Description</h2>
+      <pre><%= product.description %></pre>
+    </div>
   </div>
 </main>
 

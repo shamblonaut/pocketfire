@@ -1,62 +1,27 @@
-.logo {
-  width: max-content;
-  margin: 4rem auto 2rem auto;
-
+main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  margin: 2rem 0;
 
-  img {
-    width: 8rem;
-    height: auto;
+  .logo {
+    font-size: 5rem;
+    color: #ff4f00;
   }
 
-  h1 {
-    font-size: 2.5rem;
+  .slogan {
+    font-size: 1.25rem;
   }
-}
 
-form:has(.searchbar) {
-  display: flex;
-  justify-content: center;
+  .display section {
+    padding: 1rem 4rem;
+    width: max-content;
+    margin: 0 auto;
 
-  .searchbar {
-    width: 24rem;
-  }
-}
-
-.display section {
-  padding: 1rem 4rem;
-  width: max-content;
-  margin: 0 auto;
-
-  ul {
-    display: flex;
-
-    li {
-      width: 12rem;
-      height: 12rem;
-      margin: 1rem;
-
-      a {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        height: 100%;
-
-        div {
-          flex: 1;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          width: 100%;
-
-          img {
-            max-width: 75%;
-          }
-        }
-      }
+    ul {
+      display: flex;
+      gap: 2rem;
+      margin: 1rem 0;
     }
   }
 }

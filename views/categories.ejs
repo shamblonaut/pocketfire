@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="/css/views/groups.css" />
 
-<%- include("partials/header.ejs") %>
+<%- include("partials/header.ejs", { query: null }) %>
 
 <main>
   <h1>Categories</h1>
@@ -12,14 +12,7 @@
   <ul>
     <% categories.forEach((category) => { %>
     <li>
-      <a href="/categories/<%= category.id %>">
-        <div class="image-container">
-          <img src="<%= category.image_url %>" alt="<%= category.name %>" />
-        </div>
-        <p>
-          <%= category.name %>
-        </p>
-      </a>
+      <%- include("partials/group.ejs", { group: category, groupSlug: "categories"}) %>
     </li>
     <% }); %>
   </ul>

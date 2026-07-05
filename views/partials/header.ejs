@@ -3,4 +3,8 @@
     <img src="/logo.svg" alt="PocketFire logomark" />
     <h1>PocketFire</h1>
   </a>
+
+  <% if (locals.query || locals.query === "") { %>
+  <%- include("searchbar.ejs", { query }) %>
+  <% } %>
 </header>

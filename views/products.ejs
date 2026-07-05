@@ -1,14 +1,7 @@
 <link rel="stylesheet" href="/css/views/catalog.css" />
 
 <form action="products">
-  <header class="header">
-    <a href="/" class="logo">
-      <img src="/logo.svg" alt="PocketFire logomark" />
-      <h1>PocketFire</h1>
-    </a>
-
-    <%- include("partials/searchbar.ejs", { query }) %>
-  </header>
+  <%- include("partials/header.ejs", { query: query || "" }) %>
 
   <main class="resource-dashboard">
     <%- include("partials/filters.ejs", {
@@ -43,7 +36,7 @@
       <div class="products">
         <% Object.keys(products).forEach((category_id) => { %>
         <div class="category">
-          <h2>
+          <h2 class="category-name">
             <%= categories[category_id].name %>
           </h2>
           <ul>

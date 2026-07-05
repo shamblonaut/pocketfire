@@ -33,7 +33,7 @@
     <h3>Manufacturers</h3>
     <ul>
       <% Object.keys(manufacturers).forEach((id) => { %>
-      <li>
+      <li class="field">
         <% if (locals.selectedManufacturers?.includes(id)) { %>
         <input id="manufacturer-<%= id %>"
                type="checkbox"

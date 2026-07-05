@@ -3,7 +3,7 @@ main {
   flex-direction: column;
   align-items: center;
   gap: 2rem;
-  margin: 4rem;
+  margin: 2rem;
 
   h1 {
     font-size: 3rem;
@@ -14,11 +14,12 @@ main {
   }
 
   ul {
-    width: min(60rem, 80%);
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: repeat(auto-fit, 12rem);
-    text-align: center;
+    width: min(70rem, 80%);
+    margin: 2rem auto;
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 2rem;
+    text-align: center;
   }
 }

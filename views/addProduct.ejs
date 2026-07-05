@@ -33,24 +33,28 @@
 
     <div class="field">
       <label for="category">Category</label>
-      <select id="category" name="category_id">
-        <% categories.forEach((category) => { %>
-        <option value="<%= category.id %>">
-          <%= category.name %>
-        </option>
-        <% }); %>
-      </select>
+      <div class="select-wrapper">
+        <select id="category" name="category_id">
+          <% categories.forEach((category) => { %>
+          <option value="<%= category.id %>">
+            <%= category.name %>
+          </option>
+          <% }); %>
+        </select>
+      </div>
     </div>
 
     <div class="field">
       <label for="manufacturer">Manufacturer</label>
-      <select id="manufacturer" name="manufacturer_id">
-        <% manufacturers.forEach((manufacturer) => { %>
-        <option value="<%= manufacturer.id %>">
-          <%= manufacturer.name %>
-        </option>
-        <% }); %>
-      </select>
+      <div class="select-wrapper">
+        <select id="manufacturer" name="manufacturer_id">
+          <% manufacturers.forEach((manufacturer) => { %>
+          <option value="<%= manufacturer.id %>">
+            <%= manufacturer.name %>
+          </option>
+          <% }); %>
+        </select>
+      </div>
     </div>
 
     <button type="submit">Create Product</button>
