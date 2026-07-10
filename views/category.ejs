@@ -7,17 +7,18 @@ resource: category,
 typeLabel: "Category"
 }) %>
 
-<main>
-  <form action="<%= category.id %>" class="resource-dashboard">
+<form action="<%= category.id %>" class="resource-dashboard">
+  <aside>
     <%- include("partials/filters.ejs", {
     manufacturers,
     selectedManufacturers,
     priceRange,
     inventoryRange
     }) %>
+  </aside>
 
+  <main>
     <%- include("partials/searchbar.ejs", { query }) %>
-
     <div class="products">
       <ul>
         <% products.forEach((product) => { %>
@@ -27,8 +28,8 @@ typeLabel: "Category"
         <% }); %>
       </ul>
     </div>
-  </form>
-</main>
+  </main>
+</form>
 
 <%- contentFor("title") %>
 <%= category.name %>

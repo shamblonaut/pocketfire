@@ -3,35 +3,32 @@
 <%- include("partials/header.ejs") %>
 
 <main>
-  <div class="image-container">
-    <img src="<%= product.image_url %>" alt="Product image" />
-  </div>
-  <div class="product-info">
-    <div class="header">
+  <section class="primary">
+    <div class="image-container">
+      <img src="<%= product.image_url %>" alt="Product image" />
+    </div>
+    <div class="product-info">
       <h1 class="name">
         <%= product.name %>
       </h1>
-      <div class="inventory">
-        <p>
-          <strong><%= product.inventory %></strong>
-        </p>
-        <p>items in stock</p>
-      </div>
+      <p>
+        <a href="/manufacturers/<%= product.manufacturer.id %>"
+           class="manufacturer text-link">
+          <%= product.manufacturer.name %>
+        </a>
+      </p>
+      <p class="inventory">
+        <strong><%= product.inventory %></strong> items in stock
+      </p>
+      <p class="price">
+        <strong>$<%= product.price %></strong>
+      </p>
     </div>
-    <p>
-      <a href="/manufacturers/<%= product.manufacturer.id %>"
-         class="manufacturer text-link">
-        <%= product.manufacturer.name %>
-      </a>
-    </p>
-    <p class="price">
-      <strong>$<%= product.price %></strong>
-    </p>
-    <div class="description">
-      <h2>Description</h2>
-      <pre><%= product.description %></pre>
-    </div>
-  </div>
+  </section>
+  <section class="description">
+    <h2>Description</h2>
+    <pre><%= product.description %></pre>
+  </section>
 </main>
 
 <%- contentFor("title") %>

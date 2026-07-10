@@ -1,13 +1,13 @@
-main {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.primary {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
   gap: 2rem;
   margin: 2rem;
-  margin-right: 4rem;
 
   .image-container {
-    width: 100%;
-    height: calc(100svh - 9rem);
+    flex: 0 0 auto;
+    width: min(100%, 24rem);
     background-color: #ffffff;
     border-radius: 8px;
     box-shadow: var(--shadow-raised);
@@ -19,48 +19,36 @@ main {
   }
 
   .product-info {
+    flex: 1 1 40rem;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 1rem;
-
-    .header {
-      display: flex;
-      gap: 2rem;
-
-      .inventory {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-
-        p {
-          width: max-content;
-        }
-
-        strong {
-          font-size: 2.5rem;
-        }
-      }
-    }
 
     .manufacturer {
       font-size: 1.25rem;
       font-weight: 500;
     }
 
+    .inventory strong {
+      font-size: 2.5rem;
+      padding-right: 0.25rem;
+    }
+
     .price {
       font-size: 2rem;
     }
+  }
+}
 
-    .description {
-      margin-top: 1rem;
-    }
+.description {
+  margin: 2rem;
 
-    pre {
-      white-space: pre-wrap;
-      word-wrap: break-word;
-      margin: 1rem;
-      margin-left: 0;
-      font-size: 14px;
-    }
+  pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 1rem;
+    margin-left: 0;
+    font-size: 14px;
   }
 }

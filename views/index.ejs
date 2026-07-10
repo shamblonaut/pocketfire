@@ -1,12 +1,11 @@
 <link rel="stylesheet" href="/css/views/index.css" />
 
-<form action="products">
-  <%- include("partials/header.ejs", { query: "" }) %>
-</form>
+<%- include("partials/header.ejs") %>
 
 <main>
   <h1 class="logo">PocketFire</h1>
-  <p class="slogan">Get ready to burn your pockets!</p>
+
+  <%- include("partials/searchbar.ejs") %>
 
   <div class="display">
     <% if (locals.categories && categories.length > 0) { %>

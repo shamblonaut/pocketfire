@@ -1,24 +1,25 @@
 main {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 2rem;
-  margin: 2rem;
+  margin: 1rem;
 
   h1 {
-    font-size: 3rem;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-top: 1rem;
   }
 
   .searchbar {
-    width: 24rem;
+    width: min(24rem, 100%);
+    margin: 0 auto;
   }
 
   ul {
-    width: min(70rem, 80%);
+    width: min(72rem, 100%);
     margin: 2rem auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
     gap: 2rem;
     text-align: center;
   }
