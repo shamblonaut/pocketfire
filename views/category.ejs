@@ -7,29 +7,33 @@ resource: category,
 typeLabel: "Category"
 }) %>
 
-<form action="<%= category.id %>" class="resource-dashboard">
-  <aside>
-    <%- include("partials/filters.ejs", {
-    manufacturers,
-    selectedManufacturers,
-    priceRange,
-    inventoryRange
-    }) %>
-  </aside>
+<main>
+  <div class="search">
+    <%- include("partials/filterToggle.ejs") %>
+    <form>
+      <%- include("partials/searchbar.ejs", { query }) %>
+    </form>
+  </div>
 
-  <main>
-    <%- include("partials/searchbar.ejs", { query }) %>
-    <div class="products">
-      <ul>
-        <% products.forEach((product) => { %>
-        <li>
-          <%- include("partials/productCard.ejs", { product }) %>
-        </li>
-        <% }); %>
-      </ul>
-    </div>
-  </main>
-</form>
+  <div class="products">
+    <ul>
+      <% products.forEach((product) => { %>
+      <li>
+        <%- include("partials/productCard.ejs", { product }) %>
+      </li>
+      <% }); %>
+    </ul>
+  </div>
+</main>
+
+<%- contentFor("modal") %>
+<%- include("partials/filterModal.ejs", {
+query,
+manufacturers,
+selectedManufacturers,
+priceRange,
+inventoryRange
+}) %>
 
 <%- contentFor("title") %>
 <%= category.name %>

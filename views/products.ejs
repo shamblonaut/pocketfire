@@ -1,60 +1,65 @@
 <link rel="stylesheet" href="/css/views/catalog.css" />
 
-<form action="products">
-  <%- include("partials/header.ejs", { query: query || "" }) %>
+<%- include("partials/header.ejs") %>
 
-  <main class="resource-dashboard">
-    <%- include("partials/filters.ejs", {
-    categories,
-    manufacturers,
-    selectedCategories,
-    selectedManufacturers,
-    priceRange,
-    inventoryRange
-    }) %>
+<main>
+  <div class="search">
+    <%- include("partials/filterToggle.ejs") %>
+    <form>
+      <%- include("partials/searchbar.ejs", { query }) %>
+    </form>
+  </div>
 
-    <div class="results">
-      <div class="results-header">
-        <div class="info">
-          <p>
-            Showing results for "<%= query %>"
-          </p>
-          <p>Showing _ results out of _</p>
-        </div>
-
-        <div class="layout">
-          <button>
-            <img src="/icons/layout-grid.svg" alt="Grid Layout Icon" />
-          </button>
-          <button>
-            <img src="/icons/layout-list.svg" alt="List Layout Icon" />
-          </button>
-        </div>
-      </div>
-
-      <% if (Object.keys(products).length > 0) { %>
-      <div class="products">
-        <% Object.keys(products).forEach((category_id) => { %>
-        <div class="category">
-          <h2 class="category-name">
-            <%= categories[category_id].name %>
-          </h2>
-          <ul>
-            <% products[category_id].forEach((product) => { %>
-            <li>
-              <%- include("partials/productCard.ejs", { product }) %>
-            </li>
-            <% }); %>
-          </ul>
-        </div>
-        <% }); %>
-      </div>
-      <% } else { %>
-      <div class="empty">No results found</div>
-      <% } %>
+  <div class="results-header">
+    <div class="info">
+      <p>
+        Showing results for "<%= query %>"
+      </p>
+      <p>Showing _ results out of _</p>
     </div>
-  </main>
-</form>
+
+    <div class="layout">
+      <button>
+        <img src="/icons/layout-grid.svg" alt="Grid Layout Icon" />
+      </button>
+      <button>
+        <img src="/icons/layout-list.svg" alt="List Layout Icon" />
+      </button>
+    </div>
+  </div>
+
+  <% if (Object.keys(products).length > 0) { %>
+  <div class="products">
+    <% Object.keys(products).forEach((category_id) => { %>
+    <div class="category">
+      <h2 class="category-name">
+        <%= categories[category_id].name %>
+      </h2>
+      <ul>
+        <% products[category_id].forEach((product) => { %>
+        <li>
+          <%- include("partials/productCard.ejs", { product }) %>
+        </li>
+        <% }); %>
+      </ul>
+    </div>
+    <% }); %>
+  </div>
+  <% } else { %>
+  <div class="empty">No results found</div>
+  <% } %>
+</main>
+
+<%- contentFor("modal") %>
+<%- include("partials/filterModal.ejs", {
+query,
+categories,
+manufacturers,
+selectedCategories,
+selectedManufacturers,
+priceRange,
+inventoryRange
+}) %>
 
 <%- contentFor("title") %>
 Products

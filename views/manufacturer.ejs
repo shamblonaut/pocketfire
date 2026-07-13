@@ -8,34 +8,39 @@ typeLabel: "Manufacturer"
 }) %>
 
 <main>
-  <form action="<%= manufacturer.id %>" class="resource-dashboard">
-    <%- include("partials/filters.ejs", {
-    categories,
-    selectedCategories,
-    priceRange,
-    inventoryRange
-    }) %>
+  <div class="search">
+    <%- include("partials/filterToggle.ejs") %>
+    <form>
+      <%- include("partials/searchbar.ejs", { query }) %>
+    </form>
+  </div>
 
-    <%- include("partials/searchbar.ejs", { query }) %>
-
-    <div class="products">
-      <% Object.keys(products).forEach((category_id) => { %>
-      <div class="category">
-        <h2 class="category-name">
-          <%= categories[category_id].name %>
-        </h2>
-        <ul>
-          <% products[category_id].forEach((product) => { %>
-          <li>
-            <%- include("partials/productCard.ejs", { product }) %>
-          </li>
-          <% }); %>
-        </ul>
-      </div>
-      <% }); %>
+  <div class="products">
+    <% Object.keys(products).forEach((category_id) => { %>
+    <div class="category">
+      <h2 class="category-name">
+        <%= categories[category_id].name %>
+      </h2>
+      <ul>
+        <% products[category_id].forEach((product) => { %>
+        <li>
+          <%- include("partials/productCard.ejs", { product }) %>
+        </li>
+        <% }); %>
+      </ul>
     </div>
-  </form>
+    <% }); %>
+  </div>
 </main>
+
+<%- contentFor("modal") %>
+<%- include("partials/filterModal.ejs", {
+query,
+categories,
+selectedCategories,
+priceRange,
+inventoryRange
+}) %>
 
 <%- contentFor("title") %>
 <%= manufacturer.name %>

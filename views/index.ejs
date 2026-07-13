@@ -5,7 +5,9 @@
 <main>
   <h1 class="logo">PocketFire</h1>
 
-  <%- include("partials/searchbar.ejs") %>
+  <form action="products">
+    <%- include("partials/searchbar.ejs") %>
+  </form>
 
   <div class="display">
     <% if (locals.categories && categories.length > 0) { %>

@@ -9,8 +9,12 @@ main {
     color: #ff4f00;
   }
 
-  .searchbar {
+  form {
     width: min(32rem, 90%);
+  }
+
+  .searchbar {
+    width: 100%;
     margin: 1rem 0;
   }
 
