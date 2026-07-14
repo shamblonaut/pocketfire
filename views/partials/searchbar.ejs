@@ -1,7 +1,7 @@
 <div class="searchbar">
   <input type="text"
          name="q"
-         placeholder="Search products"
+         placeholder="<%= locals.placeholder || `Search products` %>"
          value="<%= locals.query || `` %>"
          id="search"
          required />
