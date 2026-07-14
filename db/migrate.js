@@ -17,19 +17,20 @@ async function migrate() {
       )
     `);
 
-    console.log("Applying migrations...");
-
     const files = fs
       .readdirSync(path.join(import.meta.dirname, "migrations"))
       .filter((fileName) => fileName.endsWith(".sql"))
       .sort();
 
     for (const file of files) {
-      const { rows } = client.query(
+      const { rows } = await client.query(
         "SELECT 1 FROM migrations WHERE name = $1",
         [file],
       );
-      if (rows && rows.length > 0) continue;
+      if (rows && rows.length > 0) {
+        console.log(`Skipping: ${file}`);
+        continue;
+      }
 
       const sql = fs.readFileSync(
         path.join(import.meta.dirname, "migrations", file),
@@ -37,15 +38,16 @@ async function migrate() {
       );
       await client.query("BEGIN");
       try {
+        console.log(`Applying: ${file}`);
         await client.query(sql);
         await client.query("INSERT INTO migrations (name) VALUES ($1)", [file]);
         await client.query("COMMIT");
-        console.log(`Applied: ${file}`);
       } catch (error) {
         await client.query("ROLLBACK");
         throw error;
       }
     }
+    console.log("Applied all migrations successfully!");
   } finally {
     await client.end();
   }
