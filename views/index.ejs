@@ -12,7 +12,25 @@
   <div class="display">
     <% if (locals.categories && categories.length > 0) { %>
     <section class="categories">
-      <h2 class="heading"><a href="/categories">Categories</a></h2>
+      <div class="heading">
+        <h2>Categories</h2>
+        <a href="/categories" class="link">
+          <strong>See more</strong>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               width="24"
+               height="24"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               class="lucide lucide-arrow-right-icon lucide-arrow-right">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
       <ul>
         <% categories.slice(0, 5).forEach((category) => { %>
         <li>
@@ -25,7 +43,25 @@
 
     <% if (locals.manufacturers) { %>
     <section class="manufacturers">
-      <h2 class="heading"><a href="/manufacturers">Manufacturers</a></h2>
+      <div class="heading">
+        <h2>Manufacturers</h2>
+        <a href="/manufacturers" class="link">
+          <strong>See more</strong>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               width="24"
+               height="24"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               class="lucide lucide-arrow-right-icon lucide-arrow-right">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
       <ul>
         <% manufacturers.slice(0, 5).forEach((manufacturer) => { %>
         <li>

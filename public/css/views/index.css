@@ -31,6 +31,23 @@ main {
   }
 
   .display section {
+    .heading {
+      display: flex;
+      justify-content: space-between;
+
+      a {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+
+        svg {
+          width: 16px;
+          height: auto;
+          stroke-width: 3;
+        }
+      }
+    }
+
     ul {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
