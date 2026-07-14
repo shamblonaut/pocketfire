@@ -10,6 +10,7 @@ import {
   selectAll,
 } from "../db/queries.js";
 import NotFoundError from "../errors/NotFoundError.js";
+import validatePassword from "../middleware/validatePassword.js";
 
 const validateCategory = [
   body("name")
@@ -137,6 +138,7 @@ export const postCategory = [
 ];
 
 export const putCategory = [
+  validatePassword,
   validateCategory,
   async (req, res) => {
     const errors = validationResult(req);
@@ -160,13 +162,16 @@ export const putCategory = [
   },
 ];
 
-export async function deleteCategory(req, res) {
-  const { id } = req.params;
+export const deleteCategory = [
+  validatePassword,
+  async (req, res) => {
+    const { id } = req.params;
 
-  const deleted = await deleteRow("categories", id);
-  if (!deleted) {
-    throw new NotFoundError("Category not found");
-  }
+    const deleted = await deleteRow("categories", id);
+    if (!deleted) {
+      throw new NotFoundError("Category not found");
+    }
 
-  res.sendStatus(200);
-}
+    res.sendStatus(200);
+  },
+];

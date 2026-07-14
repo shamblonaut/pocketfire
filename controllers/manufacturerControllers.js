@@ -10,6 +10,7 @@ import {
   selectAll,
 } from "../db/queries.js";
 import NotFoundError from "../errors/NotFoundError.js";
+import validatePassword from "../middleware/validatePassword.js";
 
 const validateManufacturer = [
   body("name")
@@ -132,6 +133,7 @@ export const postManufacturer = [
 ];
 
 export const putManufacturer = [
+  validatePassword,
   validateManufacturer,
   async (req, res) => {
     const errors = validationResult(req);
@@ -155,13 +157,16 @@ export const putManufacturer = [
   },
 ];
 
-export async function deleteManufacturer(req, res) {
-  const { id } = req.params;
+export const deleteManufacturer = [
+  validatePassword,
+  async (req, res) => {
+    const { id } = req.params;
 
-  const deleted = await deleteRow("manufacturers", id);
-  if (!deleted) {
-    throw new NotFoundError("Manufacturer not found");
-  }
+    const deleted = await deleteRow("manufacturers", id);
+    if (!deleted) {
+      throw new NotFoundError("Manufacturer not found");
+    }
 
-  res.sendStatus(200);
-}
+    res.sendStatus(200);
+  },
+];

@@ -9,6 +9,7 @@ import {
   queryDB,
 } from "../db/queries.js";
 import NotFoundError from "../errors/NotFoundError.js";
+import validatePassword from "../middleware/validatePassword.js";
 
 const validateProduct = [
   body("name")
@@ -178,6 +179,7 @@ export const postProduct = [
 ];
 
 export const putProduct = [
+  validatePassword,
   validateProduct,
   async (req, res) => {
     const errors = validationResult(req);
@@ -213,13 +215,16 @@ export const putProduct = [
   },
 ];
 
-export async function deleteProduct(req, res) {
-  const { id } = req.params;
+export const deleteProduct = [
+  validatePassword,
+  async (req, res) => {
+    const { id } = req.params;
 
-  const deleted = await deleteRow("products", id);
-  if (!deleted) {
-    throw new NotFoundError("Product not found");
-  }
+    const deleted = await deleteRow("products", id);
+    if (!deleted) {
+      throw new NotFoundError("Product not found");
+    }
 
-  res.sendStatus(200);
-}
+    res.sendStatus(200);
+  },
+];
