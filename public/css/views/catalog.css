@@ -34,12 +34,6 @@ main {
       margin: 1rem 0;
     }
   }
-
-  .empty {
-    text-align: center;
-    margin: 4rem 0;
-    font-size: 1.25rem;
-  }
 }
 
 .resource-banner {

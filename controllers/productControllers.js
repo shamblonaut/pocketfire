@@ -45,6 +45,10 @@ export const getAllProducts = async (req, res) => {
     max_inventory: maxInventory,
   } = req.query;
 
+  if (!query) {
+    return res.redirect("/");
+  }
+
   const allCategories = await selectAll("categories");
   const allManufacturers = await selectAll("manufacturers");
 

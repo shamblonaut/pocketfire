@@ -9,6 +9,7 @@
     <%- include("partials/searchbar.ejs", { query, placeholder: "Search categories" }) %>
   </form>
 
+  <% if (categories.length > 0) { %>
   <ul>
     <% categories.forEach((category) => { %>
     <li>
@@ -16,6 +17,11 @@
     </li>
     <% }); %>
   </ul>
+  <% } else { %>
+  <div class="empty">
+    No categories found for "<strong><%= query %></strong>"
+  </div>
+  <% } %>
 </main>
 
 <%- contentFor("title") %>

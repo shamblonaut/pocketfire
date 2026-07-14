@@ -1,10 +1,19 @@
 <div class="searchbar">
+  <% if (locals.required) { %>
   <input type="text"
          name="q"
          placeholder="<%= locals.placeholder || `Search products` %>"
          value="<%= locals.query || `` %>"
          id="search"
          required />
+  <% } else { %>
+  <input type="text"
+         name="q"
+         placeholder="<%= locals.placeholder || `Search products` %>"
+         value="<%= locals.query || `` %>"
+         id="search" />
+  <% } %>
+
   <button type="submit">
     <svg xmlns="http://www.w3.org/2000/svg"
          width="24"

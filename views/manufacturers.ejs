@@ -9,6 +9,7 @@
     <%- include("partials/searchbar.ejs", { query, placeholder: "Search manufacturers" }) %>
   </form>
 
+  <% if (manufacturers.length > 0) { %>
   <ul>
     <% manufacturers.forEach((manufacturer) => { %>
     <li>
@@ -16,6 +17,11 @@
     </li>
     <% }); %>
   </ul>
+  <% } else { %>
+  <div class="empty">
+    No manufacturers found for "<strong><%= query %></strong>"
+  </div>
+  <% } %>
 </main>
 
 <%- contentFor("title") %>
