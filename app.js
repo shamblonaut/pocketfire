@@ -17,7 +17,8 @@ app.use(expressLayouts);
 app.set("layout extractScripts", true);
 app.set("layout extractStyles", true);
 
-app.use(express.urlencoded({ entended: true }));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(import.meta.dirname, "public")));
 
 app.use("/", indexRouter);

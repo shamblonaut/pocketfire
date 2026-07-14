@@ -190,7 +190,7 @@ export const putProduct = [
       throw new NotFoundError("Product not found");
     }
 
-    res.redirect(`/products/${id}`);
+    res.sendStatus(200);
   },
 ];
 
