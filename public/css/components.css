@@ -11,7 +11,9 @@ button {
 }
 
 .link {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
   position: relative;
 
   &::after {
@@ -36,6 +38,7 @@ header {
   position: relative;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 1rem;
   background-color: #ffffff;
   box-shadow: var(--shadow);
@@ -45,9 +48,28 @@ header {
     align-items: center;
     gap: 8px;
 
+    h1 {
+      @media (max-width: 32rem) {
+        display: none;
+      }
+    }
+
     img {
       width: 40px;
       height: auto;
+    }
+  }
+
+  .link {
+    display: flex;
+    padding: 0.25rem 0;
+    font-weight: 500;
+    margin-right: 1rem;
+
+    svg {
+      width: 16px;
+      height: auto;
+      stroke-width: 3;
     }
   }
 }
@@ -249,6 +271,14 @@ header {
     gap: 0.5rem;
     padding: 0.5rem 1rem;
     font-weight: 500;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 250ms ease-in-out;
+
+    &:hover {
+      box-shadow: var(--shadow-raised);
+    }
 
     svg {
       width: 16px;
@@ -257,14 +287,13 @@ header {
     }
   }
 
-  button#delete-btn {
-    background-color: #ff2f2f;
-    box-shadow: var(--shadow);
-    transition: box-shadow 250ms ease-in-out;
+  form {
+    display: flex;
+  }
 
-    &:hover {
-      box-shadow: var(--shadow-raised);
-    }
+  button#delete-btn {
+    flex: 1;
+    background-color: #ff2f2f;
   }
 }
 

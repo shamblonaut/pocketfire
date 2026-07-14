@@ -3,4 +3,42 @@
     <img src="/logo.svg" alt="PocketFire logomark" />
     <h1>PocketFire</h1>
   </a>
+
+  <% if (locals.link) { %>
+  <a href="<%= link.href %>" class="link">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="24"
+         height="24"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         class="lucide lucide-plus-icon lucide-plus">
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
+    </svg>
+    <p>
+      <%= link.text %>
+    </p>
+  </a>
+  <% } else if (locals.link !== null) { %>
+  <a href="/products/add" class="link">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="24"
+         height="24"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         class="lucide lucide-plus-icon lucide-plus">
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
+    </svg>
+    <p>Add Product</p>
+  </a>
+  <% } %>
 </header>

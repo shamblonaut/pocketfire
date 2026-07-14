@@ -1,3 +1,7 @@
+header .logo h1 {
+  display: block;
+}
+
 main {
   display: flex;
   justify-content: center;
