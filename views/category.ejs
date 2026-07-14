@@ -16,6 +16,7 @@ typeSlug: "categories",
     </form>
   </div>
 
+  <% if (products.length > 0) { %>
   <div class="products">
     <ul>
       <% products.forEach((product) => { %>
@@ -25,6 +26,11 @@ typeSlug: "categories",
       <% }); %>
     </ul>
   </div>
+  <% } else { %>
+  <div class="empty">
+    No products found in <strong><%= category.name %></strong>
+  </div>
+  <% } %>
 </main>
 
 <%- contentFor("modal") %>

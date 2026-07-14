@@ -163,5 +163,5 @@ export async function deleteManufacturer(req, res) {
     throw new NotFoundError("Manufacturer not found");
   }
 
-  res.redirect("/manufacturers");
+  res.sendStatus(200);
 }

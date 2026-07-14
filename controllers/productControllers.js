@@ -217,5 +217,5 @@ export async function deleteProduct(req, res) {
     throw new NotFoundError("Product not found");
   }
 
-  res.redirect("/products");
+  res.sendStatus(200);
 }

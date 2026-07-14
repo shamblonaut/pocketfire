@@ -168,5 +168,5 @@ export async function deleteCategory(req, res) {
     throw new NotFoundError("Category not found");
   }
 
-  res.redirect("/categories");
+  res.sendStatus(200);
 }

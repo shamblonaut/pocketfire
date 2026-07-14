@@ -16,6 +16,7 @@ typeSlug: "manufacturers",
     </form>
   </div>
 
+  <% if (Object.keys(products).length > 0) { %>
   <div class="products">
     <% Object.keys(products).forEach((category_id) => { %>
     <div class="category">
@@ -32,6 +33,11 @@ typeSlug: "manufacturers",
     </div>
     <% }); %>
   </div>
+  <% } else { %>
+  <div class="empty">
+    No products found from <strong><%= manufacturer.name %></strong>
+  </div>
+  <% } %>
 </main>
 
 <%- contentFor("modal") %>
