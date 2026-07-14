@@ -10,7 +10,7 @@ button {
   font-weight: 500;
 }
 
-.text-link {
+.link {
   display: inline-block;
   position: relative;
 
@@ -225,5 +225,29 @@ header {
 
   &:active {
     box-shadow: var(--shadow-raised);
+  }
+}
+
+.actions {
+  flex: 0 0 max-content;
+  display: flex;
+  flex-direction: column;
+
+  @container (max-width: 32rem) {
+    flex-basis: 100%;
+  }
+
+  a {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+
+    svg {
+      width: 16px;
+      height: auto;
+      stroke-width: 3;
+    }
   }
 }

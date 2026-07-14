@@ -127,6 +127,21 @@ export const getAddProduct = async (req, res) => {
   });
 };
 
+export const getEditProduct = async (req, res) => {
+  const { id } = req.params;
+
+  const product = await selectRow("products", id);
+  if (!product) {
+    throw new NotFoundError("Product not found");
+  }
+
+  res.render("editProduct", {
+    product,
+    categories: await selectAll("categories"),
+    manufacturers: await selectAll("manufacturers"),
+  });
+};
+
 export const postProduct = [
   validateProduct,
   async (req, res) => {

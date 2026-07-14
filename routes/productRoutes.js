@@ -4,6 +4,7 @@ import {
   getAllProducts,
   getProduct,
   getAddProduct,
+  getEditProduct,
   postProduct,
   putProduct,
   deleteProduct,
@@ -14,6 +15,7 @@ const productRouter = Router();
 productRouter.get("/", getAllProducts);
 productRouter.get("/add", getAddProduct);
 productRouter.get("/:id", getProduct);
+productRouter.get("/:id/edit", getEditProduct);
 productRouter.post("/", postProduct);
 productRouter.put("/:id", putProduct);
 productRouter.delete("/:id", deleteProduct);

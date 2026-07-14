@@ -7,34 +7,55 @@
     <div class="image-container">
       <img src="<%= product.image_url %>" alt="Product image" />
     </div>
-    <div class="product-info">
-      <div>
-        <h1 class="name">
-          <%= product.name %>
-        </h1>
-        <p>
-          <a href="/manufacturers/<%= product.manufacturer.id %>"
-             class="manufacturer text-link">
-            <%= product.manufacturer.name %>
-          </a>
+    <div class="content">
+      <div class="product-info">
+        <div>
+          <h1 class="name">
+            <%= product.name %>
+          </h1>
+          <p>
+            <a href="/manufacturers/<%= product.manufacturer.id %>"
+               class="manufacturer link">
+              <%= product.manufacturer.name %>
+            </a>
+          </p>
+        </div>
+        <div class="inventory">
+          <p>
+            <strong><%= product.inventory %></strong> items in stock
+          </p>
+          <form id="add-stock-form" autocomplete="off">
+            <input type="number" name="amount" step="1" min="0" value="0" />
+            <button>+</button>
+          </form>
+          <form id="remove-stock-form" autocomplete="off">
+            <input type="number" name="amount" step="1" min="0" value="0" />
+            <button>-</button>
+          </form>
+        </div>
+        <p class="price">
+          <strong>$<%= product.price %></strong>
         </p>
       </div>
-      <div class="inventory">
-        <p>
-          <strong><%= product.inventory %></strong> items in stock
-        </p>
-        <form id="add-stock-form" autocomplete="off">
-          <input type="number" name="amount" step="1" min="0" value="0" />
-          <button>+</button>
-        </form>
-        <form id="remove-stock-form" autocomplete="off">
-          <input type="number" name="amount" step="1" min="0" value="0" />
-          <button>-</button>
-        </form>
+
+      <div class="actions">
+        <a id="edit" href="/products/<%= product.id %>/edit" class="link">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               width="24"
+               height="24"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               class="lucide lucide-pencil-icon lucide-pencil">
+            <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+            <path d="m15 5 4 4" />
+          </svg>
+          <p>Edit</p>
+        </a>
       </div>
-      <p class="price">
-        <strong>$<%= product.price %></strong>
-      </p>
     </div>
   </section>
   <% if (product.description) { %>

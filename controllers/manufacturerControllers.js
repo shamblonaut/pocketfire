@@ -101,6 +101,17 @@ export const getAddManufacturer = async (req, res) => {
   res.render("addManufacturer");
 };
 
+export const getEditManufacturer = async (req, res) => {
+  const { id } = req.params;
+
+  const manufacturer = await selectRow("manufacturers", id);
+  if (!manufacturer) {
+    throw new NotFoundError("Manufacturer not found");
+  }
+
+  res.render("editManufacturer", { manufacturer });
+};
+
 export const postManufacturer = [
   validateManufacturer,
   async (req, res) => {
@@ -140,7 +151,7 @@ export const putManufacturer = [
       throw new NotFoundError("Manufacturer not found");
     }
 
-    res.redirect(`/manufacturers/${id}`);
+    res.sendStatus(200);
   },
 ];
 

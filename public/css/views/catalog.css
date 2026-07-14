@@ -37,24 +37,33 @@ main {
 }
 
 .resource-banner {
+  flex: 1;
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
+  container-type: inline-size;
   padding: 2rem;
   box-shadow:
     inset 0 3px 6px rgba(0, 0, 0, 0.2),
     inset 0 -3px 6px rgba(0, 0, 0, 0.2);
 
-  .image-container {
-    background-color: #ffffff;
-    border-radius: 8px;
-    box-shadow: var(--shadow-raised);
-    width: clamp(3rem, 12vw, 9rem);
-    height: clamp(3rem, 12vw, 9rem);
-  }
-
-  .resource-info {
+  .content {
+    flex: 1 1 24rem;
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    gap: 1rem;
+
+    .image-container {
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: var(--shadow-raised);
+      width: clamp(3rem, 12vw, 9rem);
+      height: clamp(3rem, 12vw, 9rem);
+    }
+
+    .resource-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
   }
 }

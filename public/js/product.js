@@ -25,7 +25,7 @@ addStockForm.addEventListener("submit", (event) => {
     body: JSON.stringify(Object.fromEntries(internalData)),
   })
     .then((response) => {
-      if (!response.ok) throw new Error("Could not update inventory");
+      if (!response.ok) throw new Error("Could not update product");
       window.location.reload();
     })
     .catch((error) => {
@@ -55,9 +55,10 @@ removeStockForm.addEventListener("submit", (event) => {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(Object.fromEntries(internalData)),
+    redirect: "manual",
   })
     .then((response) => {
-      if (!response.ok) throw new Error("Could not update inventory");
+      if (!response.ok) throw new Error("Could not update product");
       window.location.reload();
     })
     .catch((error) => {

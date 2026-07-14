@@ -106,6 +106,17 @@ export const getAddCategory = async (req, res) => {
   res.render("addCategory");
 };
 
+export const getEditCategory = async (req, res) => {
+  const { id } = req.params;
+
+  const category = await selectRow("categories", id);
+  if (!category) {
+    throw new NotFoundError("Category not found");
+  }
+
+  res.render("editCategory", { category });
+};
+
 export const postCategory = [
   validateCategory,
   async (req, res) => {
@@ -145,7 +156,7 @@ export const putCategory = [
       throw new NotFoundError("Category not found");
     }
 
-    res.redirect(`/categories/${id}`);
+    res.sendStatus(200);
   },
 ];
 

@@ -18,10 +18,18 @@
     }
   }
 
-  .product-info {
+  .content {
     flex: 1 1 40rem;
     min-width: 0;
     min-height: 24rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    container-type: inline-size;
+  }
+
+  .product-info {
+    flex: 1 1 24rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
